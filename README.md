@@ -73,3 +73,65 @@ As a credit risk analyst, I want to see why a loan was flagged, so that I can tr
 **US3 (FR5): Audit history**
 As a compliance officer, I want a history of every flag and decision, so that the bank can show how each loan was handled.
 - Given a loan that was flagged, when I search its history, then I see the date, the score, the reasons and any decision.
+
+## 6. Improved process (to-be)
+
+```mermaid
+flowchart TD
+    A["Loan approved"] --> B["Monthly data load"]
+    B --> C["Risk score calculated"]
+    C --> D{"Score above threshold?"}
+    D -->|No| E["Normal monitoring"]
+    E --> B
+    D -->|Yes| F["Loan added to ranked review list"]
+    F --> G["Analyst reviews reasons for flag"]
+    G --> H{"Action needed?"}
+    H -->|No| I["Record decision: no action"]
+    H -->|Yes| J["Contact customer or restructure payments"]
+    J --> K["Record decision and notes"]
+    I --> B
+    K --> B
+```
+
+**What changes:** risk is found from the monthly data, before a payment is missed. Analysts see a ranked list with reasons, and every decision is recorded for audit.
+
+## 7. Data model
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ACCOUNT : holds
+    ACCOUNT ||--o{ LOAN : has
+    LOAN ||--o{ RISK_SCORE : "scored monthly"
+    RISK_SCORE ||--o| FLAG : "may trigger"
+    FLAG ||--o{ DECISION : "leads to"
+    LOAN {
+        int loan_id PK
+        int account_id FK
+        decimal amount
+        int duration_months
+        string status
+    }
+    RISK_SCORE {
+        int score_id PK
+        int loan_id FK
+        date score_date
+        decimal score
+        string reasons
+    }
+    FLAG {
+        int flag_id PK
+        int score_id FK
+        date flagged_on
+        string review_status
+    }
+    DECISION {
+        int decision_id PK
+        int flag_id FK
+        string action
+        string notes
+        string decided_by
+        date decided_on
+    }
+```
+
+**Note:** the loan and account tables mirror the real Berka dataset from the sql-practise project. The score, flag and decision tables are new and would be built for this system.
