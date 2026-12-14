@@ -42,3 +42,34 @@ flowchart TD
 - Risk is seen only after a payment is missed.
 - Analysts review loans one at a time, without a ranked list.
 - Loan size is not used as a warning sign.
+
+## 4. Requirements (MoSCoW)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR1 | Calculate a monthly risk score for every active loan, using loan size, duration and repayment history | Must |
+| FR2 | Put loans above a set score on a review list, ranked from highest risk down | Must |
+| FR3 | Show the reason each loan was flagged | Must |
+| FR4 | Let the analyst record a decision (contact, restructure, no action) with notes | Should |
+| FR5 | Keep a history of flags and decisions for audit | Must |
+| FR6 | Send the credit risk manager a weekly summary | Could |
+| NFR1 | Score is explainable and does not rely on loan size alone | Must |
+| NFR2 | Customer data is protected and used in line with POPIA | Must |
+
+**Reasoning:** FR1 to FR3 are the core of an early warning that analysts can trust. FR5 and NFR2 are needed because the bank is regulated. FR4 starts in the existing case system, and FR6 can wait because the manager can open the review list directly.
+
+## 5. User stories
+
+**US1 (FR1, FR2): Ranked review list**
+As a credit risk analyst, I want a ranked list of high-risk loans each month, so that I review the riskiest ones first.
+- Given the monthly loan data has loaded, when the scores are calculated, then every active loan has a score.
+- Given loans above the set score, when I open the review list, then they appear from highest risk down.
+
+**US2 (FR3, NFR1): Reasons for a flag**
+As a credit risk analyst, I want to see why a loan was flagged, so that I can trust the score and explain my decision.
+- Given a flagged loan, when I open it, then I see the factors behind its score.
+- Given any flagged loan, then loan size is never the only reason shown.
+
+**US3 (FR5): Audit history**
+As a compliance officer, I want a history of every flag and decision, so that the bank can show how each loan was handled.
+- Given a loan that was flagged, when I search its history, then I see the date, the score, the reasons and any decision.
