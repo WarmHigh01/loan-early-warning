@@ -30,8 +30,8 @@ Southern Savings Bank reviews loan risk only after a customer misses payments, s
 flowchart TD
     A["Loan approved"] --> B["Monthly repayment due"]
     B --> C{"Payment missed?"}
-    C -- "No" --> B
-    C -- "Yes" --> D["Account marked in arrears"]
+    C -->|No| B
+    C -->|Yes| D["Account marked in arrears"]
     D --> E["Collections contacts customer"]
     E --> F["Credit risk analyst reviews manually"]
     F --> G["Loan classed as in debt"]
