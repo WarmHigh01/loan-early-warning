@@ -2,7 +2,7 @@
 
 A business analysis case for a **fictional** retail bank, Southern Savings Bank. It builds on a separate analysis of a real, public Czech bank dataset (see the sql-practise repo).
 
-Status: in progress
+Status: first version complete
 
 ## 1. Problem statement
 
@@ -135,3 +135,33 @@ erDiagram
 ```
 
 **Note:** the loan and account tables mirror the real Berka dataset from the sql-practise project. The score, flag and decision tables are new and would be built for this system.
+
+## 8. Success measures
+
+| Measure | Baseline | Example target |
+|---|---|---|
+| Share of loans reaching "bad" status (B or D) | 11.1% (76 of 682 loans in the sample analysis) | Reduce by one fifth within 12 months |
+| Time from first warning sign to analyst review | After a missed payment | Within one month of the monthly score |
+| Flagged loans that analysts judge worth acting on | Not measured | At least half |
+
+The targets are examples for this fictional bank. A real bank would agree them with the credit risk manager.
+
+## 9. Risks and assumptions
+
+| Risk | Effect | Response |
+|---|---|---|
+| Score leans too heavily on loan size | Unfair or inaccurate flags (the analysis showed size is a weak signal on its own) | Keep NFR1, test other factors, and review results regularly |
+| Too many loans flagged | Analysts are overloaded and stop trusting the list | Set the threshold with analysts and review it each quarter |
+| Poor or missing data | Scores are unreliable | Check data quality before each monthly run |
+| Customer data misused | Legal and reputational harm | Follow POPIA (NFR2), limit access and keep an audit history |
+| Analysts do not adopt the tool | The project does not deliver value | Involve analysts early and show reasons for every flag |
+
+**Assumptions:** monthly loan and repayment data is available; the credit risk manager sets the threshold; analysts decide the action.
+
+## 10. Open questions
+- Which repayment-history factors are available and reliable?
+- Who owns the threshold and how often is it reviewed?
+- Does the bank's existing case system already record decisions (FR4)?
+
+## About this project
+This is a portfolio case for a fictional bank, written to practise business analysis. It builds on a separate data analysis of a real, public Czech bank dataset in the sql-practise repo.
