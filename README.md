@@ -165,3 +165,5 @@ The targets are examples for this fictional bank. A real bank would agree them w
 
 ## About this project
 This is a portfolio case for a fictional bank, written to practise business analysis. It builds on a separate data analysis of a real, public Czech bank dataset in the sql-practise repo.
+
+**Related project:** [Loan risk analysis and Power BI dashboard (sql-practise)](https://github.com/WarmHigh01/sql-practise), the data analysis this case builds on.
